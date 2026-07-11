@@ -1,0 +1,8 @@
+# Local tooling / editor config — not part of the published site
+.claude/
+.impeccable/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log

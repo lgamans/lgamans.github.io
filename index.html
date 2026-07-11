@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f0d" />
+  <title>Lukas Gamans - Builder, Student, Aspiring PM</title>
+  <meta name="description" content="Lukas Gamans builds AI-driven apps, websites, and the business thinking behind them. A student focused on AI, sales, project management, and business analysis." />
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="Lukas Gamans - Builder & Student" />
+  <meta property="og:description" content="AI-driven apps, websites, and the business behind them." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Clash Display (display) + Satoshi (body) via Fontshare, JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- fixed grain + vignette texture -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a href="#top" class="nav__brand" aria-label="Lukas Gamans, home">
+      <span class="nav__mark">LG</span>
+      <span class="nav__name">Lukas Gamans</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav__cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__inner">
+        <p class="hero__meta reveal" data-reveal>
+          <span>Business student, <span data-pd="school">[School Name]</span></span>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-pd="location">[City, State]</span>
+        </p>
+        <h1 class="hero__heading" id="hero-heading">
+          <span class="line"><span class="line-in">I build <em class="accent">AI</em> apps,</span></span>
+          <span class="line"><span class="line-in">websites, and the</span></span>
+          <span class="line"><span class="line-in"><em class="accent">business</em> behind them.</span></span>
+        </h1>
+        <p class="hero__sub reveal" data-reveal>
+          A student and builder focused on AI, sales, project management, and
+          business analysis. I ship real products, not just prototypes.
+        </p>
+        <div class="hero__actions reveal" data-reveal>
+          <a href="#contact" class="btn btn--solid">Get in touch</a>
+          <a href="#work" class="btn btn--ghost">See the work<span class="btn__arrow" aria-hidden="true">&#8595;</span></a>
+        </div>
+      </div>
+
+      <!-- kinetic role marquee (single, allowed once) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Artificial Intelligence</span><span class="sep">/</span>
+          <span>Sales</span><span class="sep">/</span>
+          <span>Project Management</span><span class="sep">/</span>
+          <span>Business Analysis</span><span class="sep">/</span>
+          <span>Product</span><span class="sep">/</span>
+          <span>Artificial Intelligence</span><span class="sep">/</span>
+          <span>Sales</span><span class="sep">/</span>
+          <span>Project Management</span><span class="sep">/</span>
+          <span>Business Analysis</span><span class="sep">/</span>
+          <span>Product</span><span class="sep">/</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED WORK ===================== -->
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-head reveal" data-reveal>
+        <h2 class="section-head__title" id="work-heading">Selected work</h2>
+        <p class="section-head__note">Three projects I am proudest of, built end to end.</p>
+      </div>
+
+      <!-- Featured: The Diamond Center -->
+      <article class="feature reveal" data-reveal data-align="right">
+        <div class="feature__media" data-cover="diamond" role="img" aria-label="The Diamond Center cover artwork">
+          <span class="feature__monogram">DC</span>
+          <span class="feature__kicker">Mobile app / React Native</span>
+        </div>
+        <div class="feature__body">
+          <h3 class="feature__title">The Diamond Center</h3>
+          <p class="feature__desc">
+            A booking and catalog app for a Claremont, CA jewelry store. Five tabs,
+            a live appointment calendar with real availability logic, and a product
+            catalog for gems, materials, and finished jewelry. Bookings are backed by
+            Supabase with row-level security protecting every customer record.
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>React Native</li><li>Expo</li><li>Supabase</li><li>PostgreSQL</li>
+          </ul>
+          <p class="feature__role"><span>Role</span> Design and build <span>Stage</span> Working prototype</p>
+        </div>
+      </article>
+
+      <!-- Featured: Basis -->
+      <article class="feature reveal" data-reveal data-align="left">
+        <div class="feature__media" data-cover="basis" role="img" aria-label="Basis cover artwork">
+          <span class="feature__monogram">B</span>
+          <span class="feature__kicker">iOS app / AI</span>
+        </div>
+        <div class="feature__body">
+          <h3 class="feature__title">Basis</h3>
+          <p class="feature__desc">
+            A share-sheet fact-checker for X. Share a post and Basis runs a three-stage
+            pipeline: extract the claim, verify it against live web sources, then
+            synthesize a verdict with a clear traffic-light rating. Built on Supabase
+            Edge Functions and the Claude API.
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>React Native</li><li>TypeScript</li><li>Edge Functions</li><li>Claude API</li>
+          </ul>
+          <p class="feature__role"><span>Role</span> Concept and build <span>Stage</span> In development</p>
+        </div>
+      </article>
+
+      <!-- Featured: The Dirty Hamper -->
+      <article class="feature reveal" data-reveal data-align="right">
+        <div class="feature__media" data-cover="hamper" role="img" aria-label="The Dirty Hamper cover artwork">
+          <span class="feature__monogram">DH</span>
+          <span class="feature__kicker">Mobile app / On-demand</span>
+        </div>
+        <div class="feature__body">
+          <h3 class="feature__title">The Dirty Hamper</h3>
+          <p class="feature__desc">
+            An on-demand laundry service built around one job: get the chore off your
+            plate. Schedule a pickup, track the order through wash and fold, and get it
+            returned. The product and service model are mapped out on an Expo and
+            Supabase foundation.
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>React Native</li><li>Expo</li><li>Supabase</li><li>Product design</li>
+          </ul>
+          <p class="feature__role"><span>Role</span> Founder and build <span>Stage</span> In progress</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== MORE WORK INDEX ===================== -->
+    <section class="index" aria-labelledby="index-heading">
+      <div class="section-head reveal" data-reveal>
+        <h2 class="section-head__title" id="index-heading">More things I have built</h2>
+        <p class="section-head__note">Websites, tools, and prototypes across web, mobile, and AI.</p>
+      </div>
+
+      <ol class="index__list">
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">Sonic Librarian</h3>
+            <p class="index__desc">A marketing site for a music-licensing house serving film, TV, and sports, with Web Audio track previews and scroll-driven motion.</p>
+          </div>
+          <span class="index__cat">Website</span>
+          <span class="index__stack">HTML / CSS / Web Audio</span>
+        </li>
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">SoberHost</h3>
+            <p class="index__desc">A full-stack web app for a sober-living and recovery community, with authentication and a real database layer.</p>
+          </div>
+          <span class="index__cat">Web app</span>
+          <span class="index__stack">Next.js / Prisma / Auth.js</span>
+        </li>
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">StuDel</h3>
+            <p class="index__desc">A campus-focused student delivery and logistics app, iterated across two prototype rounds.</p>
+          </div>
+          <span class="index__cat">Mobile app</span>
+          <span class="index__stack">React Native / Supabase</span>
+        </li>
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">Vintage Barbershop</h3>
+            <p class="index__desc">A static marketing site for a barbershop with booking integration, services, and location details.</p>
+          </div>
+          <span class="index__cat">Website</span>
+          <span class="index__stack">HTML / CSS / JS</span>
+        </li>
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">RoommateApp</h3>
+            <p class="index__desc">A roommate management app for shared households, built on an Expo and Supabase foundation.</p>
+          </div>
+          <span class="index__cat">Mobile app</span>
+          <span class="index__stack">React Native / Supabase</span>
+        </li>
+        <li class="index__row reveal" data-reveal>
+          <div class="index__main">
+            <h3 class="index__name">AI Agent Project</h3>
+            <p class="index__desc">A framework for building and training autonomous AI agents, with a reproducible pipeline for data prep, training, and evaluation.</p>
+          </div>
+          <span class="index__cat">AI / Python</span>
+          <span class="index__stack">Python / LLM tooling</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="about__grid">
+        <div class="about__lead reveal" data-reveal>
+          <h2 class="about__heading" id="about-heading">
+            I like the space where <em>product</em>, <em>people</em>, and <em>business</em> meet.
+          </h2>
+        </div>
+        <div class="about__body reveal" data-reveal>
+          <p>
+            I am a business student who builds. Most of what you see here started as a
+            problem worth solving and turned into a shipped app, a working site, or an
+            AI tool. I care as much about why a product should exist as how it gets made.
+          </p>
+          <p>
+            My focus is the intersection of technology and business: using AI to make
+            products smarter, understanding what customers actually want, and keeping a
+            project moving from idea to launch.
+          </p>
+          <p class="about__where">
+            Currently studying Business Administration, with a minor in GIS and
+            Public Policy, at <strong data-pd="school">[School Name]</strong> &mdash; based in
+            <strong data-pd="location">[City, State]</strong>.
+          </p>
+        </div>
+      </div>
+
+      <ul class="focus">
+        <li class="focus__item reveal" data-reveal>
+          <h3>Artificial Intelligence</h3>
+          <p>Building with LLMs and agents, from fact-checking pipelines to autonomous-agent frameworks.</p>
+        </li>
+        <li class="focus__item reveal" data-reveal>
+          <h3>Sales</h3>
+          <p>Understanding buyers, framing value, and turning interest into committed customers.</p>
+        </li>
+        <li class="focus__item reveal" data-reveal>
+          <h3>Project Management</h3>
+          <p>Taking a build from scope to ship without losing the thread or the deadline.</p>
+        </li>
+        <li class="focus__item reveal" data-reveal>
+          <h3>Business Analysis</h3>
+          <p>Reading the data and the market to decide what to build and what to leave out.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="contact__inner reveal" data-reveal>
+        <p class="contact__eyebrow">Open to internships, roles, and collaborations</p>
+        <h2 class="contact__heading" id="contact-heading">Let&#8217;s build something.</h2>
+        <a class="contact__email" href="mailto:lgamans2525@gmail.com">lgamans2525@gmail.com</a>
+        <div class="contact__links">
+          <a href="#" data-field="linkedin" rel="noopener">LinkedIn</a>
+          <a href="#" data-field="github" rel="noopener">GitHub</a>
+          <a href="#" data-field="location-link">[City, State]</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; <span id="year"></span> Lukas Gamans</span>
+    <a href="#top" class="footer__top">Back to top<span aria-hidden="true">&#8593;</span></a>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js?v=3"></script>
+</body>
+</html>
