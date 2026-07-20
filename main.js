@@ -9,6 +9,7 @@ const PROFILE = {
   location: "Claremont, CA",
   linkedin: "https://www.linkedin.com/in/lukas-gamans/",
   github:   "",                            // e.g. "https://github.com/lukasgamans"  (optional)
+  phone:    "+1 (909) 843-0625",           // shows a tap-to-call pill
 };
 
 (function () {
@@ -28,7 +29,13 @@ const PROFILE = {
         el.textContent = PROFILE.location;
       });
       const locLink = document.querySelector('[data-field="location-link"]');
-      if (locLink) locLink.textContent = PROFILE.location;
+      if (locLink) {
+        locLink.textContent = PROFILE.location;
+        // make the location pill a real link -> open the city in Google Maps
+        locLink.href =
+          "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent(PROFILE.location);
+      }
     }
     const li = document.querySelector('[data-field="linkedin"]');
     if (li && isReal(PROFILE.linkedin)) {
@@ -44,6 +51,39 @@ const PROFILE = {
         gh.remove(); // no GitHub provided -> drop the pill rather than link to "#"
       }
     }
+    const ph = document.querySelector('[data-field="phone"]');
+    if (ph) {
+      if (isReal(PROFILE.phone)) {
+        ph.href = "tel:" + PROFILE.phone.replace(/[^\d+]/g, "");
+        ph.textContent = PROFILE.phone;
+      } else {
+        ph.remove(); // no phone provided -> drop the pill rather than link to "#"
+      }
+    }
+  }
+
+  /* ---- swap in real project photos when present; otherwise keep the
+         designed fallback cover (no broken-image icons) ---- */
+  function initCovers() {
+    document.querySelectorAll(".feature__media").forEach((media) => {
+      // montage (.feature__shots img) or a single cover photo (.feature__img)
+      const shots = media.querySelector(".feature__shots");
+      const imgs = shots
+        ? Array.from(shots.querySelectorAll("img"))
+        : Array.from(media.querySelectorAll(".feature__img"));
+      if (imgs.length === 0) return;
+
+      imgs.forEach((img) => {
+        const ok = () => media.classList.add("has-img"); // reveal once any load
+        const fail = () => img.remove(); // drop broken images, keep the rest
+        if (img.complete) {
+          img.naturalWidth > 0 ? ok() : fail();
+        } else {
+          img.addEventListener("load", ok, { once: true });
+          img.addEventListener("error", fail, { once: true });
+        }
+      });
+    });
   }
 
   /* ---- current year in footer ---- */
@@ -115,6 +155,7 @@ const PROFILE = {
 
   function init() {
     fillProfile();
+    initCovers();
     setYear();
     initReveals();
     initParallax();
