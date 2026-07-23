@@ -95,6 +95,7 @@ p { margin: 0; }
 /* ---------- shared layout ---------- */
 .hero__inner,
 .work,
+.launch,
 .index,
 .about,
 .contact__inner,
@@ -557,6 +558,129 @@ p { margin: 0; }
 }
 
 /* ============================================================
+   LAUNCHED / LIVE SITES
+   ============================================================ */
+.launch__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+.launch__list > li {
+  flex: 1 1 360px;
+  max-width: 480px;
+  min-width: 0;
+  display: flex;
+}
+.launch__item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+/* soft accent wash that blooms from the top-right on hover */
+.launch__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(90% 120% at 100% 0%,
+    color-mix(in oklch, var(--accent) 12%, transparent), transparent 55%);
+  transition: opacity 0.45s var(--ease);
+}
+.launch__item:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklch, var(--accent) 45%, var(--line));
+  box-shadow: 0 22px 44px -26px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+.launch__item:hover::before { opacity: 1; }
+.launch__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.launch__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+}
+.launch__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent);
+  animation: launchPulse 2.4s var(--ease) infinite;
+}
+@keyframes launchPulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 7px color-mix(in oklch, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 0%, transparent); }
+}
+
+.launch__name {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  transition: color 0.3s var(--ease);
+}
+.launch__item:hover .launch__name { color: var(--accent-hi); }
+.launch__desc {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  max-width: 46ch;
+}
+.launch__link {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+.launch__item:hover .launch__link { color: var(--accent-hi); }
+.launch__url { position: relative; }
+.launch__url::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.launch__item:hover .launch__url::after { transform: scaleX(1); }
+.launch__arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.launch__item:hover .launch__arrow { transform: translate(3px, -3px); }
+
+/* ============================================================
    ABOUT
    ============================================================ */
 .about { padding-top: clamp(5rem, 12vh, 9rem); }
@@ -769,5 +893,8 @@ p { margin: 0; }
   .marquee__track { animation: none; transform: none; }
   .feature:hover .feature__media::before { transform: none; }
   .btn--solid:hover { transform: none; }
+  .launch__dot { animation: none; }
+  .launch__item:hover { transform: none; }
+  .launch__item:hover .launch__arrow { transform: none; }
   * { scroll-behavior: auto !important; }
 }
