@@ -426,6 +426,11 @@ p { margin: 0; }
     repeating-linear-gradient(45deg, color-mix(in oklch, var(--accent) 11%, transparent) 0 10px, transparent 10px 26px),
     linear-gradient(150deg, var(--bg-elev), var(--bg-sink));
 }
+.feature__media[data-cover="balcazar"]::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in oklch, var(--accent) 13%, transparent) 18px 22px),
+    linear-gradient(160deg, var(--bg-elev), var(--bg-sink));
+}
 .feature__monogram {
   font-family: var(--font-display);
   font-weight: 700;
